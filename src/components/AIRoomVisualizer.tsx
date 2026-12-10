@@ -253,7 +253,7 @@ export default function AIRoomVisualizer({ selectedCategory }: AIRoomVisualizerP
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D4AF63]">
               <Camera className="w-3.5 h-3.5" />
-              AI Room Customizer — Apne Room Mein Design Karein
+              AI Room Customizer — Design Live in Your Space
             </span>
             <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-semibold text-[#F5EFE6]">
               Upload Room, Change Colors &amp; Add to Cart
@@ -271,8 +271,8 @@ export default function AIRoomVisualizer({ selectedCategory }: AIRoomVisualizerP
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Live Room Canvas */}
-          <div className="lg:col-span-7 space-y-4">
+          {/* Left: Live Room Canvas (Sticky on Desktop) */}
+          <div className="lg:col-span-7 lg:sticky lg:top-20 space-y-4">
             <div className="relative h-[380px] sm:h-[480px] rounded-2xl overflow-hidden border border-[#2E2924] shadow-2xl bg-[#0E0D0C]">
               {aiRenderedImg ? (
                 <>

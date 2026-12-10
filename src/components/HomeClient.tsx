@@ -13,6 +13,8 @@ import {
   MapPin,
   ShieldCheck,
   ShoppingBag,
+  Menu,
+  X,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import Hero3DShowcase from "@/components/Hero3DShowcase";
@@ -55,6 +57,7 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>("sofa");
   const [catalogCategory, setCatalogCategory] = useState<"all" | ProductCategory>("all");
   const [phraseIdx, setPhraseIdx] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -77,7 +80,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-hidden">
       <SplashScreen />
       <WelcomeCustomizationModal />
       <CookieConsentBanner />
@@ -136,13 +139,54 @@ export default function HomePage() {
 
             <a
               href="#enquire"
-              className="inline-flex items-center gap-2 bg-[#D4AF63] hover:bg-[#E3C582] text-[#0E0D0C] text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition shadow-sm"
+              className="hidden sm:inline-flex items-center gap-2 bg-[#D4AF63] hover:bg-[#E3C582] text-[#0E0D0C] text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition shadow-sm"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Enquire Now</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#171513] border border-[#2E2924] text-[#F5EFE6] hover:border-[#D4AF63] transition cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="md:hidden border-t border-[#2E2924] bg-[#0E0D0C] px-4 py-3 space-y-1.5 text-sm"
+          >
+            {[
+              { href: "#visualizer", label: "✨ Customize Room (AI)", gold: true },
+              { href: "#studio", label: "3D Size & Monogram Studio" },
+              { href: "#catalog", label: "Collections & 78+ Sofas" },
+              { href: "#fabrics", label: "Upholstery Fabric Library" },
+              { href: "#delivery", label: "Telangana Delivery" },
+              { href: "#workshop", label: "Gajularamaram Workshop" },
+              { href: "#enquire", label: "Request Custom Quote" },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block px-3 py-2.5 rounded-xl transition ${
+                  item.gold
+                    ? "bg-[#D4AF63]/15 text-[#D4AF63] font-semibold"
+                    : "text-[#F5EFE6] hover:bg-[#171513]"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       <main className="flex-1">
@@ -444,10 +488,13 @@ export default function HomePage() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with RA Craft on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20BD5A] text-[#0E0D0C] font-semibold px-4 py-3 rounded-full shadow-xl transition"
+        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-[#0E0D0C] font-semibold px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full shadow-xl transition"
       >
         <MessageCircle className="w-5 h-5" />
-        <span className="text-xs sm:text-sm">Chat on WhatsApp</span>
+        <span className="text-xs sm:text-sm">
+          <span className="sm:hidden">WhatsApp</span>
+          <span className="hidden sm:inline">Chat on WhatsApp</span>
+        </span>
       </a>
     </div>
   );

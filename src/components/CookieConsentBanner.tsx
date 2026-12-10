@@ -37,7 +37,7 @@ export default function CookieConsentBanner() {
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 rounded-2xl bg-[#171513] border border-[#2E2924] shadow-2xl p-4 text-xs text-[#B5AA99]"
+      className="fixed bottom-20 sm:bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 rounded-2xl bg-[#171513] border border-[#2E2924] shadow-2xl p-4 text-xs text-[#B5AA99]"
     >
       <div className="flex items-start gap-2.5">
         <ShieldCheck className="w-4 h-4 text-[#D4AF63] shrink-0 mt-0.5" />

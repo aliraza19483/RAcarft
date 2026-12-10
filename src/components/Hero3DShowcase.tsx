@@ -66,7 +66,7 @@ export default function Hero3DShowcase() {
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full h-[420px] sm:h-[520px] rounded-3xl overflow-hidden border border-[#2E2924] bg-[#141210] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)] transition-transform duration-200 ease-out"
+      className="relative w-full h-[360px] sm:h-[480px] lg:h-[520px] rounded-3xl overflow-hidden border border-[#2E2924] bg-[#141210] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)] transition-transform duration-200 ease-out"
       style={{
         transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
       }}
@@ -92,18 +92,18 @@ export default function Hero3DShowcase() {
       <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div
           key={`info-${scene.id}`}
-          className="animate-text-reveal bg-[#0E0D0C]/80 backdrop-blur-md border border-[#2E2924] rounded-2xl p-4 max-w-md"
+          className="animate-text-reveal bg-[#0E0D0C]/85 backdrop-blur-md border border-[#2E2924] rounded-2xl p-3 sm:p-4 max-w-md"
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D4AF63]">
+            <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#D4AF63]">
               {scene.label}
             </span>
             <span className="text-xs font-bold text-[#F5EFE6]">{scene.price}</span>
           </div>
-          <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#F5EFE6] mt-0.5">
+          <h3 className="font-serif text-lg sm:text-2xl font-semibold text-[#F5EFE6] mt-0.5">
             {scene.title}
           </h3>
-          <p className="text-xs text-[#B5AA99] mt-1">{scene.subtitle}</p>
+          <p className="hidden sm:block text-xs text-[#B5AA99] mt-1">{scene.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
